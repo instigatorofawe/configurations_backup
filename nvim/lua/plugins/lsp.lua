@@ -110,17 +110,6 @@ return {
 		end,
 	},
 	{
-		"https://git.sr.ht/~whynothugo/lsp_lines.nvim",
-		event = "LspAttach",
-		config = function()
-			require("lsp_lines").setup()
-			-- Disable virtual_text since lsp_lines will handle diagnostics
-			vim.diagnostic.config({
-				virtual_text = false,
-			})
-		end,
-	},
-	{
 		"hrsh7th/nvim-cmp",
 		dependencies = {
 			"hrsh7th/cmp-nvim-lsp",

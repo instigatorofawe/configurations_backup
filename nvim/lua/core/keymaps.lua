@@ -21,7 +21,10 @@ vim.keymap.set("n", "<leader>e", "<cmd>lua vim.diagnostic.open_float()<cr>")
 vim.keymap.set("n", "<leader>`", "<cmd>lua vim.lsp.buf.hover()<cr>")
 vim.keymap.set("n", "<leader>a", "<cmd>lua vim.lsp.buf.code_action()<cr>")
 vim.keymap.set("n", "<leader>g", '<cmd>lua require("conform").format()<cr>')
-vim.keymap.set("n", "<leader>l", '<cmd>lua require("lsp_lines").toggle()<cr>', { desc = "Toggle lsp_lines" })
+vim.keymap.set("n", "<leader>l", function()
+	local new_config = not vim.diagnostic.config().virtual_lines
+	vim.diagnostic.config({ virtual_lines = new_config })
+end, { desc = "Toggle diagnostic virtual_lines" })
 -- vim.keymap.set('n', '<C-]>', '<C-w><C-]><C-w>T', { silent = true }) -- Open definition in new tab
 
 -- Close all hidden buffers
